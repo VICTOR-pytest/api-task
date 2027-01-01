@@ -8,7 +8,7 @@
     "dev": "nodemon src/server.js"
   },
   "keywords": ["api", "tasks", "rest", "express", "mongodb", "node.js"],
-  "author": "Seu Nome",
+  "author": "Victor Ramos",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

@@ -259,7 +259,7 @@ ISC
 
 ## 👨‍💻 Autor
 
-Seu Nome
+Victor Ramos ([@VICTOR-pytest](https://github.com/VICTOR-pytest))
 
 ---
 

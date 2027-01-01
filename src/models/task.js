@@ -18,27 +18,10 @@ const taskSchema = new mongoose.Schema({
     completed: {
         type: Boolean,
         default: false
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
-    },
-    updatedAt: {
-        type: Date,
-        default: Date.now
     }
-});
-
-// Atualizar updatedAt antes de salvar
-taskSchema.pre('save', function(next) {
-    this.updatedAt = Date.now();
-    next();
-});
-
-// Atualizar updatedAt antes de atualizar
-taskSchema.pre('findByIdAndUpdate', function(next) {
-    this.set({ updatedAt: Date.now() });
-    next();
+}, {
+    // O Mongoose cria e mantém createdAt e updatedAt
+    timestamps: true
 });
 
 module.exports = mongoose.model('Task', taskSchema);

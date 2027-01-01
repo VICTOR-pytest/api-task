@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 const Task = require('../models/task');
 
+// Dados inválidos são erro do cliente (400); o resto é erro do servidor (500)
+const errorStatus = (error) =>
+    error instanceof mongoose.Error.ValidationError ||
+    error instanceof mongoose.Error.CastError ? 400 : 500;
+
 /**
  * Obter todas as tarefas
  * GET /task
@@ -27,7 +32,7 @@ const AllTasks = async (req, res) => {
  */
 const createTask = async (req, res) => {
     try {
-        const { title, description } = req.body;
+        const { title, description } = req.body ?? {};
 
         // Validação
         if (!title || !description) {
@@ -46,7 +51,7 @@ const createTask = async (req, res) => {
             data: newTask
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(errorStatus(error)).json({
             success: false,
             message: error.message
         });
@@ -126,7 +131,7 @@ const updateTask = async (req, res) => {
             data: updatedTask
         });
     } catch (error) {
-        res.status(500).json({
+        res.status(errorStatus(error)).json({
             success: false,
             message: error.message
         });
